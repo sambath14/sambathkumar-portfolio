@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e2e2e9", "on-secondary-container": "#003e45", "primary": "#aec6ff", "on-secondary-fixed-variant": "#004f58", "surface-variant": "#33353a", "on-secondary": "#00363d", "inverse-primary": "#005ac4", "on-primary-container": "#00275d", "secondary": "#4fd8eb", "inverse-surface": "#e2e2e9", "primary-fixed-dim": "#aec6ff", "surface-container-highest": "#33353a", "on-secondary-fixed": "#001f24", "on-surface-variant": "#c2c6d6", "surface-container-high": "#282a2f", "on-tertiary-fixed": "#2e1500", "secondary-fixed-dim": "#4fd8eb", "surface-container-low": "#1a1b21", "secondary-container": "#00b1c3", "surface-container": "#1e1f25", "on-tertiary-fixed-variant": "#6d3900", "primary-fixed": "#d8e2ff", "secondary-fixed": "#97f0ff", "error-container": "#93000a", "on-tertiary": "#4d2700", "tertiary-container": "#d97801", "on-error-container": "#ffdad6", "surface": "#111318", "on-surface": "#e2e2e9", "surface-tint": "#aec6ff", "surface-dim": "#111318", "tertiary": "#ffb77c", "error": "#ffb4ab", "primary-container": "#4e8eff", "on-error": "#690005", "outline": "#8c909f", "surface-container-lowest": "#0c0e13", "background": "#111318", "surface-bright": "#37393f", "outline-variant": "#424753", "on-primary": "#002e6a", "on-primary-fixed-variant": "#004396", "on-primary-fixed": "#001a42", "tertiary-fixed": "ffdcc2", "on-tertiary-container": "#432100", "tertiary-fixed-dim": "#ffb77c", "inverse-on-surface": "#2e3036" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin-mobile": "1.25rem", "space-lg": "1.5rem", "space-md": "1rem", "gutter": "1.5rem", "space-sm": "0.5rem", "margin": "2.5rem", "space-xs": "0.25rem", "gutter-sm": "1rem", "space-xl": "2.5rem" }, "fontFamily": { "headline-lg": ["Geist"], "body-sm": ["Inter"], "display-mobile": ["Geist"], "headline-sm": ["Geist"], "body-lg": ["Inter"], "headline-lg-mobile": ["Geist"], "label-code": ["JetBrains Mono"], "display": ["Geist"], "body-md": ["Inter"], "headline-md": ["Geist"], "label-tag": ["JetBrains Mono"] }, "fontSize": { "headline-lg": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-sm": ["0.875rem", { "lineHeight": "1.45", "letterSpacing": "0", "fontWeight": "400" }], "display-mobile": ["2.25rem", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["1.125rem", { "lineHeight": "1.4", "letterSpacing": "-0.005em", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.6", "letterSpacing": "-0.005em", "fontWeight": "400" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "1.25", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-code": ["0.8125rem", { "lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "500" }], "display": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "700" }], "body-md": ["1rem", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-tag": ["0.75rem", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#111318;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="relative flex-shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBgdoro3I3Yo1kNM3nqVS_dwntnSlTvk7MtHrlpomWez1ediJArYh_M5QV-YoW86k_GF8bWr1pgAS86E6zQAWJmTrhxC_fW1Diu5pf6ctPjtlcb23RA8IbcAA-BHOpb0sg1RO9-jFQMVAnDPahXPapND3yIKc4Nn1KrZP48tO54rRKpWEz5Ge_T69z2MLFG-odjxvSePhyey-KPrqueJoMFEt8TYn_G12ixEWkQdS2z0GHw4zae1ywi0n8"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_#4fd8eb]"></span></div><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">Sambathkumar S</span><div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span><span class="font-label-tag text-label-tag text-secondary uppercase tracking-wider truncate">Available immediately</span></div></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><a class="h-10 px-space-md min-h-[44px] flex items-center justify-center rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-label-code transition-all hover:bg-secondary hover:text-on-secondary active:scale-95" data-path="contact" href="#"><span class="material-symbols-outlined text-lg mr-1">send</span><span>Hire</span></a></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen px-margin-mobile"><div class="flex flex-col w-full pb-12 space-y-8">
+<!-- HERO & PROFILE -->
+<section class="flex flex-col w-full pt-2">
+<!-- Availability Pill -->
+<div class="inline-flex items-center gap-space-xs self-start px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 shadow-sm mb-4">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-tag text-label-tag text-on-surface tracking-wider uppercase">Open to Opportunities • Immediately Available</span>
+</div>
+<!-- Identity & Visual Accent -->
+<div class="relative w-full rounded-2xl bg-gradient-to-br from-surface-container-high via-surface-container to-surface-container-lowest p-space-md shadow-xl overflow-hidden">
+<!-- Glow ambient background -->
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-8 -left-8 w-40 h-40 bg-secondary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md relative z-10">
+<!-- Profile Portrait with Glowing Rim -->
+<div class="relative flex-shrink-0">
+<div class="w-24 h-28 rounded-xl overflow-hidden p-[2px] bg-gradient-to-b from-primary via-secondary to-transparent shadow-[0_0_20px_rgba(78,142,255,0.3)]">
+<img alt="Sambathkumar S" class="w-full h-full object-cover rounded-[10px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq0LIky8oh0H5YoczssIrhbZLbn_mLzg-PKlvtwR1KMrf8Qo_3JhfCWzG7mVltvZB861RLNbS7Jatc8LSLrbcd2Dz7XCBcFnDVIKVVNgp_ZnE1ooYWZzpOA3bLflnDvc6GtDvsIFnSPhbu5WZtS9CW0DTRPVOGZBqSgyrpfH-yOvoQRUurs7n4eRCANgg8wdVG5YXxs44bEWER6fspfJ3GfDzz_PG1E-nA9bDISOfq4DZuQNmkdIYyJA"/>
+</div>
+<div class="absolute -bottom-2 -right-1 bg-surface-container-lowest text-secondary px-2 py-0.5 rounded-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-tag text-[10px] font-bold">2.5+ YRS</span>
+</div>
+</div>
+<!-- Role & Location -->
+<div class="flex flex-col min-w-0 justify-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">Sambathkumar S</h1>
+<p class="font-label-code text-label-code text-primary font-semibold mt-0.5 leading-snug">React Native &amp; React.js Developer</p>
+<div class="flex items-center gap-1 mt-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Chennai, India</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-tertiary">flight_takeoff</span>
+<span class="font-body-sm text-[12px] text-tertiary">Open to Relocation</span>
+</div>
+</div>
+</div>
+<!-- Main Headline & Value Proposition -->
+<div class="mt-4 pt-4 border-t border-outline-variant/20 relative z-10">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+          Building Production-Ready Mobile &amp; Web Experiences.
+        </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+          I craft fast, resilient mobile apps and scalable React.js web interfaces. Turning complex business logic into fluid real-time digital products with zero UI clutter.
+        </p>
+</div>
+<!-- Quick Action CTAs -->
+<div class="flex flex-wrap gap-2 mt-4 relative z-10">
+<a class="flex-1 min-h-[44px] px-3 rounded-lg bg-primary-container text-on-primary-container font-label-code text-label-code font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-all" href="#projects-section">
+<span class="material-symbols-outlined text-base">deployed_code</span>
+<span>View Work</span>
+</a>
+<a class="flex-1 min-h-[44px] px-3 rounded-lg bg-surface-variant text-on-surface font-label-code text-label-code font-medium flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="#contact-section">
+<span class="material-symbols-outlined text-base text-secondary">mail</span>
+<span>Contact</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-variant text-on-surface flex items-center justify-center hover:bg-surface-bright active:scale-95 transition-all" href="#resume-card" title="Download Resume">
+<span class="material-symbols-outlined text-base text-tertiary">description</span>
+</a>
+</div>
+</div>
+</section>
+<!-- KEY METRIC HIGHLIGHTS -->
+<section class="flex flex-col w-full">
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Metric 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-high relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary to-transparent"></div>
+<div class="flex items-center justify-between text-primary mb-1">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Experience</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">2.5+ <span class="text-sm font-normal text-on-surface-variant">Yrs</span></div>
+<div class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">Production Mobile &amp; Web</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-high relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-secondary to-transparent"></div>
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="material-symbols-outlined text-lg">install_mobile</span>
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Stores</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">4 Apps</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">Play Store &amp; App Store</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-3.5 rounded-xl bg-surface-container-high relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-container to-transparent"></div>
+<div class="flex items-center justify-between text-primary-container mb-1">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Enterprise</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">7 Panels</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">React.js Dashboards with RBAC</div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-3.5 rounded-xl bg-surface-container-high relative overflow-hidden shadow-sm flex flex-col justify-between">
+<div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-tertiary to-transparent"></div>
+<div class="flex items-center justify-between text-tertiary mb-1">
+<span class="material-symbols-outlined text-lg">bolt</span>
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Speedup</span>
+</div>
+<div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">80%</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant leading-tight mt-0.5">MMKV Storage (250ms → &lt;50ms)</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ABOUT ME / PHILOSOPHY -->
+<section class="flex flex-col w-full bg-surface-container p-space-md rounded-2xl shadow-sm">
+<div class="flex items-center gap-2 mb-2 text-primary">
+<span class="material-symbols-outlined text-lg">terminal</span>
+<span class="font-label-tag text-label-tag uppercase tracking-wider">Engineering Narrative</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">More Than Just Writing Code.</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+      I believe modern mobile development requires both native-level mechanical empathy and product agility. My daily work bridges high-level React abstractions with bare-metal platform performance: optimizing memory footprints, eliminating bridge bottlenecks, orchestrating resilient WebSockets, and ensuring smooth 60fps gesture interactions on real-world Android and iOS hardware.
+    </p>
+<div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-outline-variant/20">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-[12px] text-on-surface leading-tight">Zero-regression bug turnaround in 1-2 days</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">check_circle</span>
+<span class="font-body-sm text-[12px] text-on-surface leading-tight">Cross-platform UI parity across iOS &amp; Android</span>
+</div>
+</div>
+</section>
+<!-- TECHNICAL STACK CLUSTERS -->
+<section class="flex flex-col w-full">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">code_blocks</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Technical Arsenal</h3>
+</div>
+<span class="font-label-tag text-[10px] text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">Core Proficiencies</span>
+</div>
+<div class="space-y-3">
+<!-- Category: Frontend & Mobile -->
+<div class="p-3.5 rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-code text-label-code text-secondary font-semibold">Mobile &amp; Core Frontend</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">phone_iphone</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">React Native CLI</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-tag text-[11px] font-bold">React.js</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">JavaScript (ES6+)</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">TypeScript</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Vite</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">React Router</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">HTML5 &amp; CSS3</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Bootstrap</span>
+</div>
+</div>
+<!-- Category: Mobile Native Tools & Storage -->
+<div class="p-3.5 rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-code text-label-code text-primary font-semibold">Mobile Native &amp; Performance</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">speed</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded bg-surface-container text-secondary font-label-tag text-[11px] font-semibold">MMKV Storage</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">FlatList Optimization</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Android Studio</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Xcode</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Gradle Build Pipelines</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">AsyncStorage</span>
+</div>
+</div>
+<!-- Category: State & Realtime -->
+<div class="p-3.5 rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-code text-label-code text-tertiary font-semibold">State, APIs &amp; Real-Time</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">sync_alt</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Redux Toolkit</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Context API</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Zustand</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-tag text-[11px] font-semibold">WebSockets / Socket.IO</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">RESTful APIs &amp; Axios</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">JWT Auth Tokens</span>
+</div>
+</div>
+<!-- Category: Cloud & Integrations -->
+<div class="p-3.5 rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-code text-label-code text-on-surface font-semibold">SDKs, Cloud &amp; Patterns</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">cloud</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Firebase Auth</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Firestore &amp; FCM</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Razorpay Payment Gateway</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Google Maps API</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">Meta SDK</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-tag text-[11px]">ZEGOCLOUD</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-secondary font-label-tag text-[11px]">RBAC Routing</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-primary font-label-tag text-[11px]">Schema-Driven Forms</span>
+<span class="px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-tag text-[11px]">Claude Code Workflows</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED MOBILE APPLICATIONS -->
+<section class="flex flex-col w-full" id="projects-section">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-xl">devices</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Featured Mobile Apps</h3>
+</div>
+<span class="font-label-tag text-[10px] text-secondary font-semibold">5 Projects</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3">Architected and shipped to production users.</p>
+<div class="space-y-4">
+<!-- PROJECT 1: ZIRO Hotel Booking App -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md flex flex-col">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">ZIRO</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-primary-container/20 text-primary">Hotel Booking &amp; Subscriptions</span>
+</div>
+<p class="font-label-code text-[11px] text-on-surface-variant mt-0.5">React Native (Android &amp; iOS) • React.js Admin Panel</p>
+</div>
+<span class="material-symbols-outlined text-primary text-xl">hotel</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2.5 leading-relaxed">
+          Comprehensive hospitality ecosystem featuring dedicated Guest, Hotel Owner, and Super Admin flows. Integrated Razorpay recurring subscriptions, Google Maps geocoding for proximity discovery, and real-time reservation notifications via Firebase.
+        </p>
+<!-- Technical highlight specs -->
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Dual Mobile Apps</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Razorpay Recurring</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Google Maps API</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-secondary">RBAC Admin Panel</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-code text-[11px] text-secondary font-semibold">Production Status: Active</span>
+<span class="font-label-tag text-[11px] text-on-surface-variant">Ninos IT Solutions</span>
+</div>
+</div>
+<!-- PROJECT 2: VOW Stays -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md flex flex-col">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">VOW Stays</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-secondary-container/30 text-secondary">Live on Stores</span>
+</div>
+<p class="font-label-code text-[11px] text-on-surface-variant mt-0.5">React Native (Android &amp; iOS) • Web Admin Dashboard</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">apartment</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2.5 leading-relaxed">
+          Flexible boutique hotel stay booking engine featuring hourly time-slot and full-day booking matrices, dynamic pricing algorithms, Google Maps precise geonavigation, and Meta SDK conversion measurement for user acquisition funnels.
+        </p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Time-slot Matrix</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Dynamic Pricing</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Meta SDK</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Geolocation</span>
+</div>
+<!-- Verified Live Store Links -->
+<div class="grid grid-cols-2 gap-2 mt-4">
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[12px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://apps.apple.com/us/app/vow-stays/id6758769590" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-base text-primary">file_download</span>
+<span>App Store</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[12px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://play.google.com/store/apps/details?id=com.vow_user" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-base text-secondary">android</span>
+<span>Play Store</span>
+</a>
+</div>
+</div>
+<!-- PROJECT 3: OLLO Ride App -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md flex flex-col">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">OLLO Ride</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-tertiary-container/30 text-tertiary">Real-Time Transit</span>
+</div>
+<p class="font-label-code text-[11px] text-on-surface-variant mt-0.5">React Native (Cross-Platform) • Socket.IO Engine</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-xl">local_taxi</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2.5 leading-relaxed">
+          Ride-hailing platform built with low-latency WebSockets. Engineered custom exponential-backoff socket reconnection handling tunnel dropouts and packet drops. Features real-time driver tracking, routing ETA calculations, and back-office fleet dispatch panel.
+        </p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-tertiary font-semibold">WebSockets / Socket.IO</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Exponential Backoff</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Live Route Polyline</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Fare Calculator</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-code text-[11px] text-tertiary font-semibold">Latency: Sub-150ms Telemetry</span>
+<span class="font-label-tag text-[11px] text-on-surface-variant">Client Deployment</span>
+</div>
+</div>
+<!-- PROJECT 4: KNF WAS@SG -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md flex flex-col">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">KNF WAS@SG</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-secondary-container/30 text-secondary">IoT Emergency Alert</span>
+</div>
+<p class="font-label-code text-[11px] text-on-surface-variant mt-0.5">Singapore Weather Siren &amp; IoT Management</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-xl">warning</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2.5 leading-relaxed">
+          Companion mobile IoT control application for early warning weather alert towers in Singapore. Powers companion hardware configuration via REST endpoints, strobe/siren test triggers, and sub-second push warning alerts via optimized Firebase Cloud Messaging (FCM).
+        </p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">IoT Companion Setup</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Hardware Diagnostic</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-secondary font-semibold">Firebase FCM High-Priority</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">React.js Telemetry Panel</span>
+</div>
+<!-- Verified Live Store Links -->
+<div class="grid grid-cols-2 gap-2 mt-4">
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[12px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://apps.apple.com/in/app/knf-was-sg/id6742532381" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-base text-primary">file_download</span>
+<span>App Store</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[12px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://play.google.com/store/apps/details?id=com.simlian" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-base text-secondary">android</span>
+<span>Play Store</span>
+</a>
+</div>
+</div>
+<!-- PROJECT 5: ABS Courier -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md flex flex-col">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">ABS Courier</h4>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-surface-variant text-on-surface-variant">Internal Enterprise</span>
+</div>
+<p class="font-label-code text-[11px] text-on-surface-variant mt-0.5">Cross-Platform Field Logistics App</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-xl">local_shipping</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2.5 leading-relaxed">
+          Internal operations app powering global courier staff workflows. Includes barcode-driven import/export manifests, real-time volumetric weight recalculation, courier rider task assignment, and delivery proof capture with offline sync resilience.
+        </p>
+<div class="flex flex-wrap gap-1.5 mt-3">
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Import / Export Workflows</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Dimensional Pricing</span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-[11px] font-label-tag text-on-surface">Proof-of-Delivery</span>
+</div>
+<div class="mt-3.5 pt-3 border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant">
+<span class="font-label-tag text-[10px] px-2 py-1 rounded bg-surface-variant text-on-surface">Internal Enterprise App • Not Publicly Released</span>
+<span class="font-label-code text-[11px] text-primary">Ninos IT</span>
+</div>
+</div>
+</div>
+</section>
+<!-- PRODUCTION MAINTENANCE & DEPLOYMENT HONORS -->
+<section class="flex flex-col w-full bg-surface-container-low p-4 rounded-2xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-xl">build_circle</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">iOS Maintenance &amp; Release Engineering</h3>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-4 leading-relaxed">
+      Targeted production engagements: resolving critical platform-specific iOS build issues, memory leaks, CocoaPods dependency conflicts, and executing smooth App Store approval cycles.
+    </p>
+<div class="space-y-3">
+<!-- Kadugudabba User -->
+<div class="p-3.5 rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-bold">Kadugudabba User</h4>
+<p class="font-label-code text-[11px] text-primary mt-0.5">Role: iOS Maintenance, Bug Resolution &amp; Store Deployment</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-primary-container/20 text-primary">iOS &amp; Android</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-2">
+          Stabilized iOS build pipelines, fixed view clipping glitches across modern iPhone Dynamic Island viewports, resolved native navigation state desynchronization, and managed end-to-end TestFlight distribution through App Store deployment.
+        </p>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://apps.apple.com/in/app/kadugudabba/id6765883286" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-sm text-primary">file_download</span>
+<span>App Store</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://play.google.com/store/apps/details?id=com.ninos.kadugudabbaUser" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-sm text-secondary">android</span>
+<span>Play Store</span>
+</a>
+</div>
+</div>
+<!-- Kadugudabba Elite -->
+<div class="p-3.5 rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-start justify-between">
+<div>
+<h4 class="font-headline-sm text-[15px] text-on-surface font-bold">Kadugudabba Elite</h4>
+<p class="font-label-code text-[11px] text-primary mt-0.5">Role: iOS Bug Diagnostics &amp; App Store Submission</p>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-secondary-container/20 text-secondary">iOS &amp; Android</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-2">
+          Addressed crash traces stemming from background push handlers on iOS 17+, optimized asset caching, and guided the submission process through strict Apple Guideline compliances.
+        </p>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://apps.apple.com/in/app/kadugudabba-elite/id6766497192" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-sm text-primary">file_download</span>
+<span>App Store</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-surface-container-high text-on-surface font-label-code text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-bright active:scale-95 transition-all" href="https://play.google.com/store/apps/details?id=com.ninos.kadugudabbaelite" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-sm text-secondary">android</span>
+<span>Play Store</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- WEB APPLICATIONS & REACT.JS ADMIN PANELS -->
+<section class="flex flex-col w-full">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">dashboard</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Web &amp; Admin Panels</h3>
+</div>
+<span class="font-label-tag text-[10px] text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">7 Enterprise Panels</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3">
+      Architected custom React.js administration systems built around strict Role-Based Access Control (RBAC), performant data tables, and dynamic form renderers.
+    </p>
+<div class="space-y-2.5">
+<!-- Item 1: Trespassing Control -->
+<div class="p-3.5 rounded-xl bg-surface-container shadow-sm flex items-start gap-3">
+<div class="p-2 rounded-lg bg-surface-container-high text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">videocam</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-[14px] text-on-surface font-bold truncate">Jayachandran Trespassing Control</h4>
+<span class="font-label-tag text-[10px] text-secondary">IoT Security</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 leading-snug">
+            Security dispatch panel reviewing live surveillance feeds, automated vehicle perimeter violations, restricted area authorizations, and real-time guard alerting.
+          </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-label-code text-[10px] text-primary">React.js</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">Redux Toolkit</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">Camera Telemetry</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Vendor Portal -->
+<div class="p-3.5 rounded-xl bg-surface-container shadow-sm flex items-start gap-3">
+<div class="p-2 rounded-lg bg-surface-container-high text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">storefront</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-[14px] text-on-surface font-bold truncate">Jayachandran Vendor Portal</h4>
+<span class="font-label-tag text-[10px] text-primary">Accounts &amp; RBAC</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 leading-snug">
+            Multi-tier supplier ecosystem managing purchase orders, invoice dispute resolution, automated ledger reconciliation, and strict access gating per department role.
+          </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-label-code text-[10px] text-primary">Vite SPA</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">Schema Forms</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">Accounting Export</span>
+</div>
+</div>
+</div>
+<!-- Item 3: ABS Courier Admin -->
+<div class="p-3.5 rounded-xl bg-surface-container shadow-sm flex items-start gap-3">
+<div class="p-2 rounded-lg bg-surface-container-high text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">local_shipping</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-[14px] text-on-surface font-bold truncate">ABS Courier Dispatcher</h4>
+<span class="font-label-tag text-[10px] text-tertiary">Fleet Ops</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 leading-snug">
+            Logistics command center: international route batching, dynamic barcode generation, customs status tracking, and automated PDF billing export.
+          </p>
+<div class="flex items-center gap-2 mt-2">
+<span class="font-label-code text-[10px] text-tertiary">Real-time Sockets</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">PDF Engine</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="font-label-code text-[10px] text-on-surface-variant">Staff Assignment</span>
+</div>
+</div>
+</div>
+<!-- Compact grid for remaining panels: ZIRO, VOW, OLLO, KNF -->
+<div class="p-3 rounded-xl bg-surface-container-high flex flex-col">
+<span class="font-label-code text-[11px] text-on-surface-variant uppercase tracking-wider mb-2">Additional Operations Dashboards</span>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2 rounded bg-surface-container text-left">
+<div class="font-headline-sm text-[12px] text-on-surface font-bold">ZIRO Admin</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Payouts &amp; Subscriptions</div>
+</div>
+<div class="p-2 rounded bg-surface-container text-left">
+<div class="font-headline-sm text-[12px] text-on-surface font-bold">VOW Admin</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Inventory &amp; Meta Pixel</div>
+</div>
+<div class="p-2 rounded bg-surface-container text-left">
+<div class="font-headline-sm text-[12px] text-on-surface font-bold">OLLO Admin</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">Live Dispatch &amp; Fares</div>
+</div>
+<div class="p-2 rounded bg-surface-container text-left">
+<div class="font-headline-sm text-[12px] text-on-surface font-bold">KNF WAS Console</div>
+<div class="font-body-sm text-[10px] text-on-surface-variant">IoT Siren Telemetry</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DEEP ARCHITECTURAL BREAKDOWNS (CASE STUDIES) -->
+<section class="flex flex-col w-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-xl">hub</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Engineering Deep Dives</h3>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-3">Concrete architectural solutions engineered for production scale.</p>
+<div class="space-y-3">
+<!-- Deep Dive 1: Storage Optimization -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md border-l-2 border-secondary">
+<div class="flex items-center justify-between">
+<span class="font-label-tag text-[10px] text-secondary uppercase font-bold tracking-wider">Performance Engineering</span>
+<span class="font-label-code text-[11px] text-secondary">80% Faster Reads</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Migrating from AsyncStorage to MMKV</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+          AsyncStorage serialized JSON over the React Native bridge asynchronously, causing startup frame drops during cold launch authentication reads (~250ms latency). By integrating Tencent's MMKV via JSI direct memory mapping, reads executed synchronously in under 50ms with zero bridge serialization cost, completely eliminating hydration blank frames.
+        </p>
+<div class="mt-3 p-2.5 rounded-lg bg-surface-container-lowest font-label-code text-[11px] text-on-surface-variant flex items-center justify-between">
+<span>AsyncStorage: <span class="text-error font-bold">~250ms</span></span>
+<span class="material-symbols-outlined text-secondary text-base">arrow_forward</span>
+<span>MMKV (JSI): <span class="text-secondary font-bold">&lt; 50ms</span></span>
+</div>
+</div>
+<!-- Deep Dive 2: WebSocket Resilience -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md border-l-2 border-primary">
+<div class="flex items-center justify-between">
+<span class="font-label-tag text-[10px] text-primary uppercase font-bold tracking-wider">Network Resilience</span>
+<span class="font-label-code text-[11px] text-primary">Zero Orphan Packets</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Socket Reconnection with Exponential Backoff</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+          In ride-dispatch scenarios (OLLO Ride), rapid cell tower transitions or subterranean tunnels frequently severed TCP connections. Implemented an exponential backoff reconnect policy (initial retry at 1s, doubling up to a capped 16s jitter window) combined with an offline client buffer that replays unacknowledged state updates upon handshake restoration.
+        </p>
+</div>
+<!-- Deep Dive 3: Schema-Driven Dynamic Forms -->
+<div class="p-4 rounded-xl bg-surface-container shadow-md border-l-2 border-tertiary">
+<div class="flex items-center justify-between">
+<span class="font-label-tag text-[10px] text-tertiary uppercase font-bold tracking-wider">Frontend Architecture</span>
+<span class="font-label-code text-[11px] text-tertiary">Zero-UI-Code Mutations</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1">Schema-Driven Admin Form Engine</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+          Developed an extensible JSON-schema parser for enterprise admin panels. Fields, validation constraints, visibility dependencies, and dynamic API lookups render automatically without writing unique JSX components per form, accelerating panel delivery by 40%.
+        </p>
+</div>
+</div>
+</section>
+<!-- PROFESSIONAL WORK EXPERIENCE -->
+<section class="flex flex-col w-full">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-xl">work_history</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Experience Timeline</h3>
+</div>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant/30">
+<!-- Role 1 -->
+<div class="relative">
+<span class="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-surface shadow-sm"></span>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-tag text-[11px] text-primary font-bold tracking-wider uppercase">Oct 2024 – Nov 2026</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">Frontend Developer (React Native &amp; React.js)</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Ninos IT Solutions — Chennai, India</span>
+</div>
+<ul class="mt-3 space-y-2 font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[14px] mt-0.5">chevron_right</span>
+<span>Architected and released 4 commercial mobile apps on Google Play Store &amp; Apple App Store.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[14px] mt-0.5">chevron_right</span>
+<span>Engineered 7 React.js administrative dashboards featuring robust Role-Based Access Control (RBAC).</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[14px] mt-0.5">chevron_right</span>
+<span>Spearheaded iOS build stabilization, resolving platform-specific crash loops and driving App Store approvals.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[14px] mt-0.5">chevron_right</span>
+<span>Accelerated local storage latency by 80% through MMKV architecture migrations.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Role 2 -->
+<div class="relative">
+<span class="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full bg-secondary ring-4 ring-surface shadow-sm"></span>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-tag text-[11px] text-secondary font-bold tracking-wider uppercase">May 2024 – Oct 2024</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mt-0.5">Frontend Developer (React Native)</h4>
+<span class="font-body-sm text-body-sm text-secondary font-medium">OG Software Solutions — Chennai, India</span>
+</div>
+<ul class="mt-3 space-y-2 font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[14px] mt-0.5">chevron_right</span>
+<span>Engineered high-performance cross-platform components for core Android and iOS products.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[14px] mt-0.5">chevron_right</span>
+<span>Integrated REST APIs, secure token persistence, and localized state caching modules.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[14px] mt-0.5">chevron_right</span>
+<span>Optimized FlatList heavy feeds and memory retention profiles for lower-tier mobile chipsets.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- EDUCATION -->
+<section class="flex flex-col w-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-xl">school</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Academic Foundation</h3>
+</div>
+<div class="p-4 rounded-xl bg-surface-container shadow-sm flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-xl">apartment</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-tag text-[10px] text-secondary font-semibold">2019 – 2023 • Graduated</span>
+<h4 class="font-headline-sm text-[14px] text-on-surface font-bold mt-0.5">Bachelor of Engineering (B.E.) in Computer Science</h4>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-0.5">Sri Subramanya College of Engineering and Technology</p>
+</div>
+</div>
+</section>
+<!-- RESUME DOWNLOAD CARD -->
+<section class="flex flex-col w-full p-4 rounded-2xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-high shadow-md" id="resume-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-[14px] text-on-surface font-bold">Sambathkumar_S_Resume.pdf</h4>
+<span class="font-label-code text-[11px] text-on-surface-variant">Verified Technical Dossier (2.5+ Yrs)</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-tag bg-secondary-container/20 text-secondary">PDF</span>
+</div>
+<div class="mt-4 flex gap-2">
+<a class="flex-1 min-h-[44px] px-3 rounded-lg bg-primary-container text-on-primary-container font-label-code text-label-code font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" href="mailto:sambath14kumar@gmail.com?subject=Resume%20Request%20-%20Sambathkumar%20S">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Get Resume via Email</span>
+</a>
+</div>
+</section>
+<!-- RECRUITER CONTACT SECTION -->
+<section class="flex flex-col w-full space-y-4" id="contact-section">
+<div class="text-left">
+<div class="flex items-center gap-2 mb-1 text-secondary">
+<span class="material-symbols-outlined text-base">handshake</span>
+<span class="font-label-tag text-label-tag uppercase tracking-wider">Start A Conversation</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Let's Build Something Great Together.</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        Whether you have an immediate mobile engineering opening, need an iOS deployment rescue, or want to discuss architecture, my inbox is open.
+      </p>
+</div>
+<!-- Direct Reach Channels -->
+<div class="grid grid-cols-1 gap-2.5">
+<a class="p-3.5 rounded-xl bg-surface-container flex items-center justify-between hover:bg-surface-container-high transition-all active:scale-[0.99]" href="mailto:sambath14kumar@gmail.com">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">mail</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Email Address</span>
+<span class="font-label-code text-label-code text-on-surface truncate font-semibold">sambath14kumar@gmail.com</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</a>
+<a class="p-3.5 rounded-xl bg-surface-container flex items-center justify-between hover:bg-surface-container-high transition-all active:scale-[0.99]" href="tel:+919698266609">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">call</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">Direct Phone / WhatsApp</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">+91 96982 66609</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">arrow_forward</span>
+</a>
+<a class="p-3.5 rounded-xl bg-surface-container flex items-center justify-between hover:bg-surface-container-high transition-all active:scale-[0.99]" href="https://linkedin.com/in/sambathkumar14" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-lg">link</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-tag text-[10px] text-on-surface-variant uppercase">LinkedIn Profile</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">linkedin.com/in/sambathkumar14</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-base">open_in_new</span>
+</a>
+</div>
+<!-- Quick Inquiry Message Form -->
+<div class="p-4 rounded-2xl bg-surface-container shadow-md">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary text-lg">send</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Direct Inquiry</h4>
+</div>
+<form class="space-y-3" id="portfolio-contact-form" onsubmit="event.preventDefault(); handleFormSubmit();">
+<div>
+<label class="font-label-tag text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1">Your Name</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inq-name" placeholder="Engineering Manager / Founder" required="" type="text"/>
+</div>
+<div>
+<label class="font-label-tag text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1">Work Email</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inq-email" placeholder="alex@company.com" required="" type="email"/>
+</div>
+<div>
+<label class="font-label-tag text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1">Subject / Role Opportunity</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" id="inq-subject" placeholder="Senior Mobile Engineer / Contract / Full-time" required="" type="text"/>
+</div>
+<div>
+<label class="font-label-tag text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1">Message</label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary resize-none" id="inq-message" placeholder="Tell me about your tech stack and requirements..." required="" rows="3"></textarea>
+</div>
+<button class="w-full min-h-[44px] px-4 rounded-xl bg-primary text-on-primary font-headline-sm text-label-code font-bold flex items-center justify-center gap-2 shadow-md hover:bg-secondary hover:text-on-secondary active:scale-[0.98] transition-all" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-base">send</span>
+<span id="submit-text">Send Message Directly</span>
+</button>
+<div class="hidden p-3 rounded-lg bg-surface-container-high text-secondary font-label-tag text-[11px] text-center" id="form-feedback">
+          Inquiry prepared! Launching your mail client...
+        </div>
+</form>
+</div>
+</section>
+<!-- FOOTER RECAP -->
+<footer class="flex flex-col items-center justify-center pt-6 pb-2 text-center border-t border-outline-variant/20">
+<div class="flex items-center gap-1.5 text-secondary mb-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-tag text-[11px] font-bold uppercase tracking-wider">Sambathkumar S • Portfolio</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+      React Native &amp; React.js Developer • Chennai, India
+    </p>
+<p class="font-label-code text-[10px] text-outline mt-2">
+      Engineered with precision for high-performance mobile &amp; web.
+    </p>
+</footer>
+</div>
+<script>
+  function handleFormSubmit() {
+    const name = document.getElementById('inq-name').value;
+    const email = document.getElementById('inq-email').value;
+    const subject = document.getElementById('inq-subject').value;
+    const msg = document.getElementById('inq-message').value;
+
+    const feedback = document.getElementById('form-feedback');
+    const submitBtn = document.getElementById('submit-btn');
+
+    feedback.classList.remove('hidden');
+    submitBtn.classList.add('opacity-75');
+
+    const mailtoUrl = 'mailto:sambath14kumar@gmail.com?subject=' + encodeURIComponent('[Portfolio Inquiry] ' + subject + ' - ' + name) + '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + msg);
+    
+    setTimeout(() => {
+      window.location.href = mailtoUrl;
+    }, 400);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-4px_16px_rgba(0,0,0,0.5)]" data-active-classes="text-primary font-semibold"><div class="flex justify-between items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] flex-1 py-space-xs transition-colors text-primary font-semibold" data-path="about" href="#"><span class="material-symbols-outlined text-xl">terminal</span><span class="font-label-tag text-label-tag mt-1">About</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] flex-1 py-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="experience" href="#"><span class="material-symbols-outlined text-xl">timeline</span><span class="font-label-tag text-label-tag mt-1">Exp</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] flex-1 py-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skills" href="#"><span class="material-symbols-outlined text-xl">code_blocks</span><span class="font-label-tag text-label-tag mt-1">Skills</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] flex-1 py-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="projects" href="#"><span class="material-symbols-outlined text-xl">deployed_code</span><span class="font-label-tag text-label-tag mt-1">Projects</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] flex-1 py-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#"><span class="material-symbols-outlined text-xl">mail</span><span class="font-label-tag text-label-tag mt-1">Contact</span></a></div></nav></body></html>
