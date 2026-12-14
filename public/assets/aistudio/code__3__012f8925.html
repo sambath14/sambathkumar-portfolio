@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Store Apps — Sambathkumar S</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#2a0088",
+            "inverse-surface": "#e0e2f1",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary-fixed-dim": "#cabeff",
+            "inverse-primary": "#603ce2",
+            "surface-variant": "#313440",
+            "on-tertiary": "#442b00",
+            "on-background": "#e0e2f1",
+            "surface-tint": "#cabeff",
+            "on-secondary-fixed": "#001f25",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-secondary-container": "#00515d",
+            "on-primary": "#31009a",
+            "on-tertiary-container": "#3b2500",
+            "primary": "#cabeff",
+            "surface-container-high": "#262a35",
+            "on-primary-fixed": "#1c0062",
+            "on-primary-fixed-variant": "#4816cb",
+            "surface": "#10131d",
+            "primary-fixed": "#e6deff",
+            "secondary": "#5de6ff",
+            "outline": "#938ea1",
+            "surface-bright": "#363944",
+            "surface-container-highest": "#313440",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0b0e18",
+            "surface-container": "#1c1f2a",
+            "outline-variant": "#484555",
+            "surface-dim": "#10131d",
+            "surface-container-low": "#181b26",
+            "inverse-on-surface": "#2d303b",
+            "tertiary-container": "#c48400",
+            "on-secondary-fixed-variant": "#004e5a",
+            "secondary-fixed": "#a2eeff",
+            "on-surface": "#e0e2f1",
+            "on-secondary": "#00363e",
+            "on-surface-variant": "#c9c4d8",
+            "error-container": "#93000a",
+            "background": "#10131d",
+            "tertiary-fixed": "#ffddb1",
+            "secondary-container": "#00cbe6",
+            "primary-container": "#947dff",
+            "tertiary": "#ffba4b",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#291800",
+            "tertiary-fixed-dim": "#ffba4b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #070A14;
+      color: #e0e2f1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(15, 20, 36, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(248, 250, 252, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(248, 250, 252, 0.16);
+      box-shadow: 0 28px 56px -12px rgba(124, 92, 255, 0.18), 0 0 28px -8px rgba(34, 211, 238, 0.14);
+    }
+
+    .tilt-wrapper {
+      perspective: 1100px;
+    }
+
+    .phone-frame {
+      transform-style: preserve-3d;
+      transition: transform 220ms ease-out;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(49, 52, 64, 0.65), rgba(11, 14, 24, 0.95));
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .ambient-glow-violet {
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.14) 0%, rgba(7, 10, 20, 0) 70%);
+    }
+
+    .ambient-glow-cyan {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.11) 0%, rgba(7, 10, 20, 0) 70%);
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #4ade80;
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 md:pb-16 relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Space Glows -->
+<div class="fixed top-0 left-1/4 w-96 h-96 ambient-glow-violet pointer-events-none -z-10"></div>
+<div class="fixed bottom-1/4 right-1/5 w-96 h-96 ambient-glow-cyan pointer-events-none -z-10"></div>
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full rounded-b-xl z-40 bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-md shadow-lg">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-7xl mx-auto">
+<!-- Leading Avatar + Headline -->
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary/40 shadow-md flex-shrink-0">
+<img alt="Sambathkumar S" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyYD7y6gB2qsRp3OEUkhg6337WXNBjQJcy4sBWv0pZMtR8Qq9F1Cfsa7aDMNMbjrisYiLXSPvj-FHaBSEKQPSbHG3UiHueIVvZ1M5MlL7YY4ap7OI1O3F6dULwN8nVBkdjVdufYNHcqU-zEzDU_LVep2g3bkEyoJ7fdMIWOe0PMZ29Y_Be4ar-I_8ZRcPBAb5tmmmTrym0Oo9Cw9snbcoy3kOXHveVplkEcqK9E-Qu50HDQ9P2rDFeFw"/>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-extrabold tracking-tight block leading-none">Sambathkumar S</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:block mt-0.5">Senior Full Stack &amp; React Native</span>
+</div>
+</div>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3.5 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#home">Home</a>
+<a class="px-3.5 py-2 rounded-xl font-label-lg text-label-lg text-primary dark:text-primary font-bold bg-surface-variant/40 transition-all duration-200 ease-out active:scale-95" href="#apps">Apps</a>
+<a class="px-3.5 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#morningpail">MorningPail</a>
+<a class="px-3.5 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">Stack</a>
+<a class="px-3.5 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#contact">Contact</a>
+</nav>
+<!-- Trailing Action Chip -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/80 border border-outline-variant/40">
+<span class="relative w-2.5 h-2.5 rounded-full bg-green-400 pulse-dot flex-shrink-0"></span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">Available immediately</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin pt-8 md:pt-12">
+<!-- Section Header -->
+<section class="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high/70 border border-outline-variant/40 mb-3">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-label-sm text-label-sm text-secondary">Production Releases</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface tracking-tight">
+          Live Store Apps
+        </h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant mt-2">
+          Shipped to Google Play &amp; Apple App Store
+        </p>
+</div>
+<div class="flex items-center gap-3">
+<div class="px-4 py-2 rounded-xl bg-surface-container/80 border border-outline-variant/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md text-on-surface">5 Production Apps</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid of 3D Tilting Phone Store Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-mobile md:gap-gutter">
+<!-- 1. VOW Stays -->
+<article class="tilt-wrapper">
+<div class="glass-card p-space-lg flex flex-col h-full justify-between tilt-card">
+<div>
+<!-- 3D Phone Frame -->
+<div class="phone-frame p-3 mb-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">VOW Stays</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">4.8 ★</span>
+</div>
+<!-- Simulated App Screen -->
+<div class="rounded-lg bg-surface-container-lowest/90 p-3 space-y-2.5">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-primary">DYNAMIC SLOTS</p>
+<p class="font-label-lg text-label-lg text-on-surface">3h • 6h • Full Day</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-tertiary/20 text-tertiary font-label-sm text-label-sm">₹899/slot</span>
+</div>
+<div class="grid grid-cols-3 gap-1.5 pt-1">
+<div class="rounded-lg bg-surface-container-high p-2 text-center border border-primary/30">
+<span class="font-label-sm text-label-sm text-on-surface block">09:00</span>
+<span class="font-label-sm text-label-sm text-secondary">Available</span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-2 text-center">
+<span class="font-label-sm text-label-sm text-on-surface block">13:00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Peak</span>
+</div>
+<div class="rounded-lg bg-surface-container-high p-2 text-center">
+<span class="font-label-sm text-label-sm text-on-surface block">Full Day</span>
+<span class="font-label-sm text-label-sm text-primary">Save 20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- App Info -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">VOW Stays</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Multi-slot &amp; full-day hotel booking with dynamic pricing
+            </p>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-secondary">React Native</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Razorpay</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Google Maps</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Meta SDK</span>
+</div>
+</div>
+<!-- Store Badges -->
+<div class="flex items-center gap-2 pt-3 border-t border-outline-variant/20">
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#play-vow">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="shop">shop</span>
+<span class="font-label-md text-label-md text-on-surface">Google Play</span>
+</a>
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#ios-vow">
+<span class="material-symbols-outlined text-primary text-base" data-icon="phone_iphone">phone_iphone</span>
+<span class="font-label-md text-label-md text-on-surface">App Store</span>
+</a>
+</div>
+</div>
+</article>
+<!-- 2. KNF WAS@SG -->
+<article class="tilt-wrapper">
+<div class="glass-card p-space-lg flex flex-col h-full justify-between tilt-card">
+<div>
+<!-- 3D Phone Frame -->
+<div class="phone-frame p-3 mb-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">KNF WAS@SG</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">LIVE IOT</span>
+</div>
+<!-- Simulated App Screen -->
+<div class="rounded-lg bg-surface-container-lowest/90 p-3 space-y-2.5">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-secondary">FCM TELEMETRY</p>
+<p class="font-label-lg text-label-lg text-on-surface">Sub-second Alert</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="thunderstorm">thunderstorm</span>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-surface-container-high px-3 py-2 border border-secondary/30">
+<span class="font-label-sm text-label-sm text-on-surface">Sensor Node #SG-04</span>
+<span class="font-label-sm text-label-sm text-secondary">240ms</span>
+</div>
+</div>
+</div>
+<!-- App Info -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">KNF WAS@SG</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              IoT weather-alert companion with sub-second FCM alarms
+            </p>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-secondary">React Native</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Firebase FCM</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">REST API</span>
+</div>
+</div>
+<!-- Store Badges -->
+<div class="flex items-center gap-2 pt-3 border-t border-outline-variant/20">
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#play-knf">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="shop">shop</span>
+<span class="font-label-md text-label-md text-on-surface">Google Play</span>
+</a>
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#ios-knf">
+<span class="material-symbols-outlined text-primary text-base" data-icon="phone_iphone">phone_iphone</span>
+<span class="font-label-md text-label-md text-on-surface">App Store</span>
+</a>
+</div>
+</div>
+</article>
+<!-- 3. Kadugudabba (User & Elite) -->
+<article class="tilt-wrapper">
+<div class="glass-card p-space-lg flex flex-col h-full justify-between tilt-card">
+<div>
+<!-- 3D Phone Frame -->
+<div class="phone-frame p-3 mb-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kadugudabba</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">USER &amp; ELITE</span>
+</div>
+<!-- Simulated App Screen -->
+<div class="rounded-lg bg-surface-container-lowest/90 p-3 space-y-2.5">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-primary">IOS RELEASE</p>
+<p class="font-label-lg text-label-lg text-on-surface">99.9% Crash-Free</p>
+</div>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="build_circle">build_circle</span>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-surface-container-high px-3 py-2 border border-primary/30">
+<span class="font-label-sm text-label-sm text-on-surface">Xcode Cloud CI</span>
+<span class="font-label-sm text-label-sm text-secondary">Approved</span>
+</div>
+</div>
+</div>
+<!-- App Info -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">Kadugudabba (User &amp; Elite)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              iOS Maintenance &amp; Release Engineering
+            </p>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-secondary">iOS</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Xcode</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Bug Fixing</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">App Store</span>
+</div>
+</div>
+<!-- Store Badges -->
+<div class="flex items-center gap-2 pt-3 border-t border-outline-variant/20">
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#play-kadugudabba">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="shop">shop</span>
+<span class="font-label-md text-label-md text-on-surface">Google Play</span>
+</a>
+<a class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-high/70 hover:bg-surface-variant/70 border border-outline-variant/40 transition-all duration-200" href="#ios-kadugudabba">
+<span class="material-symbols-outlined text-primary text-base" data-icon="phone_iphone">phone_iphone</span>
+<span class="font-label-md text-label-md text-on-surface">App Store</span>
+</a>
+</div>
+</div>
+</article>
+<!-- 4. ZIRO -->
+<article class="tilt-wrapper">
+<div class="glass-card p-space-lg flex flex-col h-full justify-between tilt-card">
+<div>
+<!-- 3D Phone Frame -->
+<div class="phone-frame p-3 mb-space-lg relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ZIRO</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">ECOSYSTEM</span>
+</div>
+<!-- Simulated App Screen -->
+<div class="rounded-lg bg-surface-container-lowest/90 p-3 space-y-2.5">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-tertiary">OWNER PORTAL</p>
+<p class="font-label-lg text-label-lg text-on-surface">Subscriptions &amp; Stays</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="hotel">hotel</span>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-surface-container-high px-3 py-2 border border-tertiary/30">
+<span class="font-label-sm text-label-sm text-on-surface">Razorpay Auto-Renew</span>
+<span class="font-label-sm text-label-sm text-tertiary">Active</span>
+</div>
+</div>
+</div>
+<!-- App Info -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1.5">ZIRO</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Hotel booking &amp; owner subscription ecosystem
+            </p>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-secondary">React Native</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Razorpay</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Firebase</span>
+</div>
+</div>
+</div>
+</article>
+<!-- 5. OLLO Ride -->
+<article class="tilt-wrapper md:col-span-2 lg:col-span-2">
+<div class="glass-card p-space-lg flex flex-col md:flex-row gap-space-lg h-full items-center tilt-card">
+<!-- 3D Phone Frame -->
+<div class="phone-frame p-3 w-full md:w-72 flex-shrink-0 relative overflow-hidden">
+<div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-outline-variant/20">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OLLO Ride</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">WS LIVE</span>
+</div>
+<!-- Simulated App Screen -->
+<div class="rounded-lg bg-surface-container-lowest/90 p-3 space-y-2.5">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-secondary">SOCKET.IO</p>
+<p class="font-label-lg text-label-lg text-on-surface">Live Driver Sync</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="directions_car">directions_car</span>
+</div>
+<div class="flex items-center justify-between rounded-lg bg-surface-container-high px-3 py-2 border border-secondary/30">
+<span class="font-label-sm text-label-sm text-on-surface">Exponential Backoff</span>
+<span class="font-label-sm text-label-sm text-secondary">Connected</span>
+</div>
+</div>
+</div>
+<!-- App Info -->
+<div class="flex flex-col justify-between flex-1">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">OLLO Ride</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                Real-time ride-hailing with WebSockets &amp; exponential backoff
+              </p>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-secondary">React Native</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Socket.IO</span>
+<span class="px-3 py-1 rounded-full bg-surface-container-high/80 border border-outline-variant/30 font-label-sm text-label-sm text-on-surface-variant">Google Maps</span>
+</div>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="hub">hub</span>
+<span class="font-label-md text-label-md">Resilient bi-directional telemetry &amp; live polyline routing</span>
+</div>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Floating Quick-Contact Pill (Call, WhatsApp, Email) -->
+<div class="fixed bottom-20 md:bottom-6 right-4 md:right-8 z-40">
+<div class="glass-card px-3 py-2 flex items-center gap-1.5 rounded-full shadow-2xl border border-outline-variant/40">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-surface-variant/60 text-on-surface transition-all duration-200 active:scale-95" href="tel:+910000000000">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="call">call</span>
+<span class="font-label-md text-label-md">Call</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-surface-variant/60 text-on-surface transition-all duration-200 active:scale-95" href="#whatsapp">
+<span class="material-symbols-outlined text-green-400 text-base" data-icon="chat">chat</span>
+<span class="font-label-md text-label-md">WhatsApp</span>
+</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary text-on-tertiary hover:opacity-90 transition-all duration-200 active:scale-95" href="mailto:sambath@example.com">
+<span class="material-symbols-outlined text-base" data-icon="mail">mail</span>
+<span class="font-label-md text-label-md">Email</span>
+</a>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md rounded-t-xl shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95 rounded-xl" href="#home">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#apps">
+<span class="material-symbols-outlined text-xl" data-icon="apps" data-weight="fill" style="font-variation-settings: 'FILL' 1;">apps</span>
+<span class="font-label-sm text-label-sm mt-0.5">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95 rounded-xl" href="#morningpail">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">MorningPail</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95 rounded-xl" href="#stack">
+<span class="material-symbols-outlined text-xl" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stack</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95 rounded-xl" href="#contact">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+<span class="font-label-sm text-label-sm mt-0.5">Contact</span>
+</a>
+</nav>
+<!-- Lightweight 3D Tilt Micro-Interaction -->
+<script>
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      const phone = card.querySelector('.phone-frame');
+      if (!phone) return;
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        phone.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(8px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        phone.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+      });
+    });
+  </script>
+</body></html>

@@ -1,45 +1,49 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+:root {
+  --bg-canvas: #f6f8fc;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(15, 23, 42, 0.12);
+  --glass-border-accent: rgba(109, 74, 255, 0.28);
+  --inner-surface: rgba(241, 245, 249, 0.92);
+  --inner-border: rgba(15, 23, 42, 0.1);
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: #94a3b8;
+}
 
-  --color-surface-lowest: #0c0e13;
-  --color-surface: #111318;
-  --color-surface-low: #1a1b21;
-  --color-surface-card: #1e1f25;
-  --color-surface-high: #282a2f;
-  --color-surface-variant: #33353a;
-  --color-surface-bright: #37393f;
-
-  --color-on-surface: #e2e2e9;
-  --color-on-surface-variant: #c2c6d6;
-  --color-outline: #8c909f;
-  --color-outline-variant: #424753;
-
-  --color-primary: #aec6ff;
-  --color-primary-container: #4e8eff;
-  --color-on-primary: #002e6a;
-  --color-on-primary-container: #00275d;
-
-  --color-secondary: #4fd8eb;
-  --color-secondary-container: #00b1c3;
-  --color-on-secondary: #00363d;
-
-  --color-tertiary: #ffb77c;
-  --color-tertiary-container: #d97801;
-
-  --color-error: #ffb4ab;
+.dark {
+  --bg-canvas: #070a14;
+  --text-primary: #f4f6fb;
+  --text-secondary: #b4bed6;
+  --glass-bg: rgba(15, 20, 36, 0.72);
+  --glass-bg-strong: rgba(15, 20, 36, 0.9);
+  --glass-border: rgba(248, 250, 252, 0.1);
+  --glass-border-accent: rgba(148, 125, 255, 0.28);
+  --inner-surface: rgba(22, 29, 52, 0.8);
+  --inner-border: rgba(248, 250, 252, 0.08);
+  --scroll-track: #070a14;
+  --scroll-thumb: #273252;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #111318;
-    color: #e2e2e9;
-    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -54,13 +58,114 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
 
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: #111318;
-    overscroll-behavior-y: none;
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.inner-panel {
+  background: var(--inner-surface);
+  border: 1px solid var(--inner-border);
+}
+
+.universe-backdrop {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124, 92, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(34, 211, 238, 0.1), transparent 34%),
+    radial-gradient(circle at 50% 85%, rgba(124, 92, 255, 0.08), transparent 40%);
+}
+
+html:not(.dark) .universe-backdrop {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124, 92, 255, 0.08), transparent 38%),
+    radial-gradient(circle at 86% 18%, rgba(8, 145, 178, 0.07), transparent 34%);
+}
+
+/* Stitch 3D phone mockup frame inside Live Store App cards */
+.phone-frame {
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(49, 52, 64, 0.85), rgba(11, 14, 24, 0.96));
+  border: 1px solid rgba(248, 250, 252, 0.14);
+  box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Stitch MorningPail Chapter 3 perspective showcase */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+@media (min-width: 1024px) {
+  .tilt-left {
+    transform: rotateY(10deg) rotateX(4deg) translateZ(6px);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .tilt-left:hover,
+  .tilt-left:focus-within {
+    transform: rotateY(2deg) rotateX(1deg) translateZ(18px);
+  }
+  .tilt-center {
+    transform: rotateX(5deg) translateZ(14px);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tilt-center:hover,
+  .tilt-center:focus-within {
+    transform: rotateX(1deg) translateZ(26px);
+  }
+  .tilt-right {
+    transform: rotateY(-10deg) rotateX(4deg) translateZ(6px);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tilt-right:hover,
+  .tilt-right:focus-within {
+    transform: rotateY(-2deg) rotateX(1deg) translateZ(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-left,
+  .tilt-center,
+  .tilt-right {
+    transform: none !important;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-line {
+  animation: pulseLine 2.4s ease-in-out infinite;
 }
 
 .pb-safe {
@@ -75,45 +180,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-.text-balance {
-  text-wrap: balance;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-/* Subtle custom scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111318;
+  background: var(--scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #33353a;
+  background: var(--scroll-thumb);
   border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #424753;
-}
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #resume-print-area,
-  #resume-print-area * {
-    visibility: visible;
-  }
-  #resume-print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    background: #ffffff !important;
-    color: #111318 !important;
-    padding: 24px !important;
-    box-shadow: none !important;
-  }
 }

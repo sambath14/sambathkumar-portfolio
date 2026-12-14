@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact — Sambathkumar S | Full Stack &amp; React Native Developer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#2a0088",
+            "inverse-surface": "#e0e2f1",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary-fixed-dim": "#cabeff",
+            "inverse-primary": "#603ce2",
+            "surface-variant": "#313440",
+            "on-tertiary": "#442b00",
+            "on-background": "#e0e2f1",
+            "surface-tint": "#cabeff",
+            "on-secondary-fixed": "#001f25",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-secondary-container": "#00515d",
+            "on-primary": "#31009a",
+            "on-tertiary-container": "#3b2500",
+            "primary": "#cabeff",
+            "surface-container-high": "#262a35",
+            "on-primary-fixed": "#1c0062",
+            "on-primary-fixed-variant": "#4816cb",
+            "surface": "#10131d",
+            "primary-fixed": "#e6deff",
+            "secondary": "#5de6ff",
+            "outline": "#938ea1",
+            "surface-bright": "#363944",
+            "surface-container-highest": "#313440",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0b0e18",
+            "surface-container": "#1c1f2a",
+            "outline-variant": "#484555",
+            "surface-dim": "#10131d",
+            "surface-container-low": "#181b26",
+            "inverse-on-surface": "#2d303b",
+            "tertiary-container": "#c48400",
+            "on-secondary-fixed-variant": "#004e5a",
+            "secondary-fixed": "#a2eeff",
+            "on-surface": "#e0e2f1",
+            "on-secondary": "#00363e",
+            "on-surface-variant": "#c9c4d8",
+            "error-container": "#93000a",
+            "background": "#10131d",
+            "tertiary-fixed": "#ffddb1",
+            "secondary-container": "#00cbe6",
+            "primary-container": "#947dff",
+            "tertiary": "#ffba4b",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#291800",
+            "tertiary-fixed-dim": "#ffba4b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+    }
+    .ambient-violet {
+      background: radial-gradient(circle, rgba(148, 125, 255, 0.14) 0%, rgba(11, 14, 24, 0) 70%);
+    }
+    .ambient-cyan {
+      background: radial-gradient(circle, rgba(93, 230, 255, 0.12) 0%, rgba(11, 14, 24, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen relative overflow-x-hidden pb-28 md:pb-16 selection:bg-primary-container selection:text-on-primary-container">
+<!-- Atmospheric Background Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="ambient-violet absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full"></div>
+<div class="ambient-cyan absolute top-1/3 -right-24 w-[480px] h-[480px] rounded-full"></div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full rounded-b-xl z-40 bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-md shadow-lg">
+<div class="flex justify-between items-center w-full px-4 max-w-7xl mx-auto py-3">
+<!-- Leading Avatar + Headline -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary/30 shrink-0 bg-surface-container-high">
+<img alt="Sambathkumar S" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyYD7y6gB2qsRp3OEUkhg6337WXNBjQJcy4sBWv0pZMtR8Qq9F1Cfsa7aDMNMbjrisYiLXSPvj-FHaBSEKQPSbHG3UiHueIVvZ1M5MlL7YY4ap7OI1O3F6dULwN8nVBkdjVdufYNHcqU-zEzDU_LVep2g3bkEyoJ7fdMIWOe0PMZ29Y_Be4ar-I_8ZRcPBAb5tmmmTrym0Oo9Cw9snbcoy3kOXHveVplkEcqK9E-Qu50HDQ9P2rDFeFw"/>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-bold tracking-tight">Sambathkumar S</span>
+</div>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3.5 py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#home">Home</a>
+<a class="px-3.5 py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#apps">Apps</a>
+<a class="px-3.5 py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#morningpail">MorningPail</a>
+<a class="px-3.5 py-2 rounded-xl font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">Stack</a>
+<a aria-current="page" class="px-3.5 py-2 rounded-xl font-label-md text-label-md text-primary dark:text-primary font-bold bg-primary-container/15 transition-all duration-200 ease-out active:scale-95" href="#contact">Contact</a>
+</nav>
+<!-- Trailing Action: Green Pulsing "Available immediately" Chip -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/80 border border-secondary/20">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">Available immediately</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 max-w-5xl mx-auto px-margin-mobile md:px-margin pt-8 md:pt-14">
+<!-- Large Glassmorphic Conversion Card -->
+<section class="relative rounded-xl p-space-lg md:p-space-xl bg-surface-container/70 backdrop-blur-xl border border-on-surface/10 glass-card overflow-hidden">
+<!-- Subtle Violet-to-Cyan Top Glow Accent -->
+<div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-container via-secondary to-primary-container opacity-80"></div>
+<div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
+<div class="relative z-10">
+<!-- Status Eyebrow -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high/70 border border-on-surface/10 mb-5">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="bolt">bolt</span>
+<span class="font-label-sm text-label-sm text-secondary">DIRECT CONVERSION &amp; HIRING</span>
+</div>
+<!-- Headline -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface tracking-tight max-w-3xl">
+          Let's build something. I'm available immediately.
+        </h1>
+<!-- Sub-line -->
+<p class="mt-4 font-body-md text-body-md md:font-body-lg md:text-body-lg text-on-surface-variant max-w-2xl">
+          Open to Full Stack / React Native / React.js roles - Chennai, Bangalore, Remote.
+        </p>
+<!-- Direct Action Buttons Grid -->
+<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-mobile md:gap-gutter">
+<!-- 1. WhatsApp Me (Warm Amber Primary CTA) -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-tertiary text-on-tertiary shadow-lg hover:brightness-110 transition-all duration-200 ease-out active:scale-95" href="https://wa.me/919698266609" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-on-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary" data-icon="chat">chat</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold">WhatsApp Me</div>
+<div class="font-body-sm text-body-sm text-on-tertiary/80">Fastest response</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-tertiary group-hover:translate-x-0.5 transition-transform" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<!-- 2. Call Now -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-high/70 border border-on-surface/10 hover:border-on-surface/20 hover:bg-surface-variant/50 transition-all duration-200 ease-out active:scale-95" href="tel:+919698266609">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="call">call</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Call Now</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">+91 96982 66609</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<!-- 3. Email -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-high/70 border border-on-surface/10 hover:border-on-surface/20 hover:bg-surface-variant/50 transition-all duration-200 ease-out active:scale-95" href="mailto:sambath14kumar@gmail.com">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" data-icon="mail">mail</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Email</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">sambath14kumar@gmail.com</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors shrink-0" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<!-- 4. LinkedIn -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-high/70 border border-on-surface/10 hover:border-on-surface/20 hover:bg-surface-variant/50 transition-all duration-200 ease-out active:scale-95" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="work">work</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">LinkedIn</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Connect &amp; profile</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<!-- 5. GitHub -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-surface-container-high/70 border border-on-surface/10 hover:border-on-surface/20 hover:bg-surface-variant/50 transition-all duration-200 ease-out active:scale-95" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="code">code</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">GitHub</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Repositories &amp; code</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</a>
+<!-- 6. Resume PDF (Violet-to-Cyan Gradient) -->
+<a class="group flex items-center justify-between p-4 rounded-xl bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed shadow-lg hover:brightness-110 transition-all duration-200 ease-out active:scale-95" href="#resume-pdf">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-on-primary-fixed/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="download">download</span>
+</div>
+<div>
+<div class="font-label-lg text-label-lg font-bold">Resume PDF</div>
+<div class="font-body-sm text-body-sm text-on-primary-fixed/80">Download CV</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-primary-fixed group-hover:translate-y-0.5 transition-transform" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Floating Quick-Contact Pill -->
+<div class="mt-8 flex justify-center">
+<div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2.5 rounded-full bg-surface-container/75 backdrop-blur-md border border-on-surface/10 shadow-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">Quick copy:</span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/80 hover:bg-surface-variant/60 text-on-surface font-label-md text-label-md transition-all duration-200 active:scale-95" onclick="copyText('sambath14kumar@gmail.com', this)" type="button">
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="content_copy">content_copy</span>
+<span>sambath14kumar@gmail.com</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/80 hover:bg-surface-variant/60 text-on-surface font-label-md text-label-md transition-all duration-200 active:scale-95" onclick="copyText('+91 96982 66609', this)" type="button">
+<span class="material-symbols-outlined text-sm text-primary" data-icon="content_copy">content_copy</span>
+<span>+91 96982 66609</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Bottom Dock Navigation (Mobile Only: md:hidden) -->
+<nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 rounded-t-xl bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#home">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#apps">
+<span class="material-symbols-outlined text-xl" data-icon="apps">apps</span>
+<span class="font-label-sm text-label-sm mt-0.5">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#morningpail">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">MorningPail</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">
+<span class="material-symbols-outlined text-xl" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stack</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#contact">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+<span class="font-label-sm text-label-sm mt-0.5">Contact</span>
+</a>
+</nav>
+<script>
+    function copyText(text, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      const label = btn.querySelector('span:last-child');
+      const original = label.textContent;
+      label.textContent = 'Copied!';
+      setTimeout(() => {
+        label.textContent = original;
+      }, 1500);
+    }
+  </script>
+</body></html>

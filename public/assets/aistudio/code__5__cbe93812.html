@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MorningPail — End-to-End Dairy &amp; Essentials Platform | Sambathkumar S</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#2a0088",
+            "inverse-surface": "#e0e2f1",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary-fixed-dim": "#cabeff",
+            "inverse-primary": "#603ce2",
+            "surface-variant": "#313440",
+            "on-tertiary": "#442b00",
+            "on-background": "#e0e2f1",
+            "surface-tint": "#cabeff",
+            "on-secondary-fixed": "#001f25",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-secondary-container": "#00515d",
+            "on-primary": "#31009a",
+            "on-tertiary-container": "#3b2500",
+            "primary": "#cabeff",
+            "surface-container-high": "#262a35",
+            "on-primary-fixed": "#1c0062",
+            "on-primary-fixed-variant": "#4816cb",
+            "surface": "#10131d",
+            "primary-fixed": "#e6deff",
+            "secondary": "#5de6ff",
+            "outline": "#938ea1",
+            "surface-bright": "#363944",
+            "surface-container-highest": "#313440",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0b0e18",
+            "surface-container": "#1c1f2a",
+            "outline-variant": "#484555",
+            "surface-dim": "#10131d",
+            "surface-container-low": "#181b26",
+            "inverse-on-surface": "#2d303b",
+            "tertiary-container": "#c48400",
+            "on-secondary-fixed-variant": "#004e5a",
+            "secondary-fixed": "#a2eeff",
+            "on-surface": "#e0e2f1",
+            "on-secondary": "#00363e",
+            "on-surface-variant": "#c9c4d8",
+            "error-container": "#93000a",
+            "background": "#10131d",
+            "tertiary-fixed": "#ffddb1",
+            "secondary-container": "#00cbe6",
+            "primary-container": "#947dff",
+            "tertiary": "#ffba4b",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#291800",
+            "tertiary-fixed-dim": "#ffba4b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .perspective-stage {
+      perspective: 1200px;
+    }
+    .tilt-left {
+      transform: rotateY(14deg) rotateX(6deg) translateZ(10px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tilt-left:hover {
+      transform: rotateY(4deg) rotateX(2deg) translateZ(24px);
+    }
+    .tilt-center {
+      transform: rotateX(8deg) translateZ(20px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tilt-center:hover {
+      transform: rotateX(2deg) translateZ(36px);
+    }
+    .tilt-right {
+      transform: rotateY(-14deg) rotateX(6deg) translateZ(10px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tilt-right:hover {
+      transform: rotateY(-4deg) rotateX(2deg) translateZ(24px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .animate-pulse-line {
+      animation: pulseLine 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container pb-24 md:pb-12">
+<!-- Atmospheric Background Glows -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+<div class="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/3 right-1/6 w-80 h-80 rounded-full bg-secondary-container/10 blur-3xl"></div>
+<div class="absolute bottom-1/4 left-1/6 w-72 h-72 rounded-full bg-tertiary-container/10 blur-3xl"></div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full rounded-b-xl z-40 shadow-lg bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-7xl mx-auto">
+<!-- Leading Avatar & Brand -->
+<div class="flex items-center gap-3">
+<img alt="Sambathkumar S developer avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/40 shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyYD7y6gB2qsRp3OEUkhg6337WXNBjQJcy4sBWv0pZMtR8Qq9F1Cfsa7aDMNMbjrisYiLXSPvj-FHaBSEKQPSbHG3UiHueIVvZ1M5MlL7YY4ap7OI1O3F6dULwN8nVBkdjVdufYNHcqU-zEzDU_LVep2g3bkEyoJ7fdMIWOe0PMZ29Y_Be4ar-I_8ZRcPBAb5tmmmTrym0Oo9Cw9snbcoy3kOXHveVplkEcqK9E-Qu50HDQ9P2rDFeFw"/>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-on-surface">Sambathkumar S</span>
+</div>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2">
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#home">Home</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#apps">Apps</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-primary dark:text-primary font-bold bg-primary-container/20 transition-all duration-200 ease-out active:scale-95" href="#morningpail">MorningPail</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">Stack</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#contact">Contact</a>
+</nav>
+<!-- Trailing Action Chip -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/80 border border-outline-variant/40 shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface">Available immediately</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-5 md:px-8 pt-10 md:pt-16 space-y-16 md:space-y-24" id="morningpail">
+<!-- Hero Header -->
+<section class="relative">
+<div class="max-w-4xl space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container/70 backdrop-blur-md border border-outline-variant/50 shadow-md">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md text-secondary">Built End-to-End (Mobile + CRM + Backend)</span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile md:font-headline-xl md:text-headline-xl text-on-surface tracking-tight">
+          MorningPail — End-to-End Dairy &amp; Essentials Platform
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+          A full-stack morning commerce ecosystem engineered for zero-friction daily subscriptions, automated IST cutoffs, and offline-resilient last-mile delivery.
+        </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-tertiary text-on-tertiary font-label-lg text-label-lg shadow-lg hover:bg-tertiary-fixed-dim transition-all duration-200 ease-out active:scale-95" href="#watch-demo">
+<span class="material-symbols-outlined text-lg" data-icon="play_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span>Watch Demo</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container/70 backdrop-blur-md border border-outline-variant/60 text-on-surface font-label-lg text-label-lg hover:border-primary/60 hover:bg-surface-container-high/80 transition-all duration-200 ease-out active:scale-95" href="#live-crm">
+<span class="material-symbols-outlined text-lg text-secondary" data-icon="dashboard">dashboard</span>
+<span>Live CRM</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container/70 backdrop-blur-md border border-outline-variant/60 text-on-surface font-label-lg text-label-lg hover:border-primary/60 hover:bg-surface-container-high/80 transition-all duration-200 ease-out active:scale-95" href="#github">
+<span class="material-symbols-outlined text-lg text-primary" data-icon="code">code</span>
+<span>GitHub</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container/70 backdrop-blur-md border border-outline-variant/60 text-on-surface font-label-lg text-label-lg hover:border-primary/60 hover:bg-surface-container-high/80 transition-all duration-200 ease-out active:scale-95" href="#download-apk">
+<span class="material-symbols-outlined text-lg text-secondary" data-icon="android">android</span>
+<span>Download APK</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Chapter 1 & Chapter 2: Problem & Solution Bento -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Chapter 1: Problem -->
+<article class="md:col-span-5 rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 md:p-8 shadow-xl hover:border-outline-variant/80 transition-all duration-200">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-error-container/40 border border-error/30 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="error_outline">error_outline</span>
+</div>
+<span class="font-label-md text-label-md text-error">CHAPTER 01 · THE PROBLEM</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Morning Routine Friction</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          People forget to order milk and daily essentials before they need them.
+        </p>
+</article>
+<!-- Chapter 2: Solution -->
+<article class="md:col-span-7 rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 md:p-8 shadow-xl hover:border-primary/50 transition-all duration-200 relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/25 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+</div>
+<span class="font-label-md text-label-md text-primary">CHAPTER 02 · THE SOLUTION</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Automated Pre-Dawn Delivery</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Morning dairy &amp; essentials delivery platform with subscriptions and one-time orders, delivered before customers wake up, sourced directly from farmers.
+        </p>
+</article>
+</section>
+<!-- Chapter 3: Product (3D CSS-tilted mockups) -->
+<section class="space-y-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-md text-label-md text-secondary">CHAPTER 03 · THE PRODUCT</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-1">
+            Three Surfaces, One Synchronized Universe
+          </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          Hover any device frame to inspect the tailored workflows for customers, operations teams, and delivery riders.
+        </p>
+</div>
+<div class="perspective-stage grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
+<!-- Customer App (Phone) -->
+<div class="lg:col-span-3 flex justify-center">
+<div class="tilt-left w-64 rounded-xl bg-surface-container-low border-2 border-outline-variant/60 p-3 shadow-2xl">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mx-auto mb-3"></div>
+<div class="rounded-lg bg-surface-container-lowest p-4 space-y-3 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">CUSTOMER APP</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="notifications_active">notifications_active</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/80 border border-outline-variant/40">
+<p class="font-label-md text-label-md text-on-surface">A2 Cow Milk · 500ml</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daily · Arrives 6:00 AM</p>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-primary-container/20 border border-primary/30">
+<span class="font-label-sm text-label-sm text-primary">Wallet Balance</span>
+<span class="font-label-lg text-label-lg text-on-surface">₹640</span>
+</div>
+<div class="h-8 rounded-lg bg-tertiary flex items-center justify-center font-label-md text-label-md text-on-tertiary">
+                Manage Subscription
+              </div>
+</div>
+</div>
+</div>
+<!-- Admin CRM (Laptop) -->
+<div class="lg:col-span-6 flex justify-center">
+<div class="tilt-center w-full max-w-xl rounded-xl bg-surface-container-low border-2 border-outline-variant/60 p-3 shadow-2xl">
+<div class="flex items-center gap-1.5 mb-2.5 px-1">
+<span class="w-2.5 h-2.5 rounded-full bg-error/80"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary/80"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary/80"></span>
+<span class="ml-2 font-label-sm text-label-sm text-on-surface-variant">admin.morningpail.in</span>
+</div>
+<div class="rounded-lg bg-surface-container-lowest p-4 space-y-4 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary">ADMIN CRM · DISPATCH &amp; INVENTORY</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm">IST Cutoff: 11:00 PM</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3 rounded-lg bg-surface-container/80 border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Active Subs</p>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">1,284</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/80 border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Riders Online</p>
+<p class="font-headline-sm text-headline-sm text-secondary mt-1">28</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/80 border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">On-Time Rate</p>
+<p class="font-headline-sm text-headline-sm text-tertiary mt-1">99.2%</p>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/60 border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="local_shipping">local_shipping</span>
+<span class="font-body-sm text-body-sm text-on-surface">Route #04 · Indiranagar Morning Batch</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Dispatched</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Rider App (Phone) -->
+<div class="lg:col-span-3 flex justify-center">
+<div class="tilt-right w-64 rounded-xl bg-surface-container-low border-2 border-outline-variant/60 p-3 shadow-2xl">
+<div class="w-16 h-1.5 bg-surface-variant rounded-full mx-auto mb-3"></div>
+<div class="rounded-lg bg-surface-container-lowest p-4 space-y-3 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary">RIDER APP</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm">Offline Sync</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container/80 border border-outline-variant/40">
+<p class="font-label-md text-label-md text-on-surface">Drop #14 · 402 Oakwood</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2x Milk, 1x Curd</p>
+</div>
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-secondary/10 border border-secondary/30">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="photo_camera">photo_camera</span>
+<span class="font-label-sm text-label-sm text-secondary">Photo + GPS Proof</span>
+</div>
+<div class="h-8 rounded-lg bg-primary-container flex items-center justify-center font-label-md text-label-md text-on-primary-container">
+                Mark Delivered
+              </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Chapter 4: Features (Animated Icon Grid) -->
+<section class="space-y-8">
+<div>
+<span class="font-label-md text-label-md text-primary">CHAPTER 04 · CORE CAPABILITIES</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-1">
+          Engineered for Real-World Reliability
+        </h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-primary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Wallet charged only on delivery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Customers are billed strictly after doorstep fulfillment is confirmed, building instant trust.</p>
+</div>
+<!-- Feature 2 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-secondary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="schedule">schedule</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Delivery cutoff in IST</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Timezone-locked order windows ensure farm procurement and route manifests lock accurately.</p>
+</div>
+<!-- Feature 3 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-tertiary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-tertiary/15 border border-tertiary/30 flex items-center justify-center text-tertiary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="local_offer">local_offer</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Offers &amp; promotions</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dynamic promo engine supporting first-order discounts, referral credits, and bundle deals.</p>
+</div>
+<!-- Feature 4 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-secondary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="cloud_sync">cloud_sync</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Rider app with offline sync</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Queues delivery updates locally in low-connectivity basements and syncs automatically.</p>
+</div>
+<!-- Feature 5 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-primary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="add_a_photo">add_a_photo</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Photo + location proof of delivery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Every pre-dawn drop captures timestamped doorstep imagery and GPS coordinates.</p>
+</div>
+<!-- Feature 6 -->
+<div class="group rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-6 shadow-lg hover:border-tertiary/60 hover:-translate-y-1 transition-all duration-200">
+<div class="w-12 h-12 rounded-xl bg-tertiary/15 border border-tertiary/30 flex items-center justify-center text-tertiary mb-4 group-hover:scale-110 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="notifications">notifications</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Low-wallet recharge push notifications (FCM)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated Firebase Cloud Messaging alerts prevent missed morning deliveries.</p>
+</div>
+</div>
+</section>
+<!-- Chapter 5: Architecture (Glowing 3D Node Diagram) -->
+<section class="space-y-8">
+<div>
+<span class="font-label-md text-label-md text-secondary">CHAPTER 05 · SYSTEM ARCHITECTURE</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mt-1">
+          Full-Stack Cloud Topology
+        </h2>
+</div>
+<div class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/50 p-6 md:p-10 shadow-2xl relative overflow-hidden">
+<!-- Primary Pipeline -->
+<div class="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+<!-- Node 1: Mobile App -->
+<div class="w-full lg:w-64 rounded-xl bg-surface-container-high/90 border border-primary/50 p-5 shadow-xl animate-float-slow">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+<span class="font-label-md text-label-md text-primary">CLIENT</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mobile App</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">React Native (Customer &amp; Rider)</p>
+</div>
+<!-- Connector 1 -->
+<div class="flex items-center justify-center text-secondary animate-pulse-line">
+<span class="material-symbols-outlined rotate-90 lg:rotate-0 text-3xl" data-icon="sync_alt">sync_alt</span>
+</div>
+<!-- Node 2: REST API -->
+<div class="w-full lg:w-64 rounded-xl bg-surface-container-high/90 border border-secondary/50 p-5 shadow-xl animate-float-slow" style="animation-delay: 0.6s;">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary" data-icon="dns">dns</span>
+<span class="font-label-md text-label-md text-secondary">CORE API</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">REST API</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Node.js / Express · Hosted on Render</p>
+</div>
+<!-- Connector 2 -->
+<div class="flex items-center justify-center text-primary animate-pulse-line">
+<span class="material-symbols-outlined rotate-90 lg:rotate-0 text-3xl" data-icon="sync_alt">sync_alt</span>
+</div>
+<!-- Node 3: PostgreSQL -->
+<div class="w-full lg:w-64 rounded-xl bg-surface-container-high/90 border border-tertiary/50 p-5 shadow-xl animate-float-slow" style="animation-delay: 1.2s;">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="database">database</span>
+<span class="font-label-md text-label-md text-tertiary">PERSISTENCE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">PostgreSQL</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Relational Ledger &amp; Subscriptions</p>
+</div>
+</div>
+<!-- Supporting Services Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8 pt-6 border-t border-outline-variant/30">
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="web">web</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Admin CRM</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">React + Vite + Tailwind CSS</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="bolt">bolt</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">FCM Push &amp; Cloud</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Firebase Cloud Messaging · Render</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Quick-Contact Pill -->
+<a class="fixed bottom-20 md:bottom-6 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-high/90 backdrop-blur-md border border-primary/50 text-on-surface shadow-2xl hover:border-secondary hover:scale-105 transition-all duration-200" href="#contact">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="chat">chat</span>
+<span class="font-label-md text-label-md">Quick Contact</span>
+</a>
+<!-- BottomNavBar (Mobile Only) -->
+<nav aria-label="Mobile Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 md:hidden rounded-t-xl shadow-2xl bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#home">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#apps">
+<span class="material-symbols-outlined text-xl" data-icon="apps">apps</span>
+<span class="font-label-sm text-label-sm mt-0.5">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#morningpail">
+<span class="material-symbols-outlined text-xl" data-icon="shopping_bag" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">MorningPail</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">
+<span class="material-symbols-outlined text-xl" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stack</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#contact">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+<span class="font-label-sm text-label-sm mt-0.5">Contact</span>
+</a>
+</nav>
+</body></html>

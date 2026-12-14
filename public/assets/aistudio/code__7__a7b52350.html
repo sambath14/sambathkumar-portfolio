@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sambathkumar S — Full Stack &amp; React Native Developer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#2a0088",
+            "inverse-surface": "#e0e2f1",
+            "secondary-fixed-dim": "#2fd9f4",
+            "primary-fixed-dim": "#cabeff",
+            "inverse-primary": "#603ce2",
+            "surface-variant": "#313440",
+            "on-tertiary": "#442b00",
+            "on-background": "#e0e2f1",
+            "surface-tint": "#cabeff",
+            "on-secondary-fixed": "#001f25",
+            "on-tertiary-fixed-variant": "#624000",
+            "on-secondary-container": "#00515d",
+            "on-primary": "#31009a",
+            "on-tertiary-container": "#3b2500",
+            "primary": "#cabeff",
+            "surface-container-high": "#262a35",
+            "on-primary-fixed": "#1c0062",
+            "on-primary-fixed-variant": "#4816cb",
+            "surface": "#10131d",
+            "primary-fixed": "#e6deff",
+            "secondary": "#5de6ff",
+            "outline": "#938ea1",
+            "surface-bright": "#363944",
+            "surface-container-highest": "#313440",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "surface-container-lowest": "#0b0e18",
+            "surface-container": "#1c1f2a",
+            "outline-variant": "#484555",
+            "surface-dim": "#10131d",
+            "surface-container-low": "#181b26",
+            "inverse-on-surface": "#2d303b",
+            "tertiary-container": "#c48400",
+            "on-secondary-fixed-variant": "#004e5a",
+            "secondary-fixed": "#a2eeff",
+            "on-surface": "#e0e2f1",
+            "on-secondary": "#00363e",
+            "on-surface-variant": "#c9c4d8",
+            "error-container": "#93000a",
+            "background": "#10131d",
+            "tertiary-fixed": "#ffddb1",
+            "secondary-container": "#00cbe6",
+            "primary-container": "#947dff",
+            "tertiary": "#ffba4b",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#291800",
+            "tertiary-fixed-dim": "#ffba4b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-xl": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Deep-Space Mesh Glow -->
+<div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+<div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-primary-container/15 blur-3xl"></div>
+<div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] rounded-full bg-secondary-container/10 blur-3xl"></div>
+<div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-primary-container/10 blur-3xl"></div>
+</div>
+<!-- Sticky TopAppBar -->
+<header class="sticky top-0 z-50 w-full rounded-b-xl bg-surface-container/70 dark:bg-surface-container/70 backdrop-blur-md shadow-lg">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-7xl mx-auto">
+<!-- Leading Avatar + Headline -->
+<div class="flex items-center gap-3">
+<img alt="Sambathkumar S developer avatar" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/40 shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyYD7y6gB2qsRp3OEUkhg6337WXNBjQJcy4sBWv0pZMtR8Qq9F1Cfsa7aDMNMbjrisYiLXSPvj-FHaBSEKQPSbHG3UiHueIVvZ1M5MlL7YY4ap7OI1O3F6dULwN8nVBkdjVdufYNHcqU-zEzDU_LVep2g3bkEyoJ7fdMIWOe0PMZ29Y_Be4ar-I_8ZRcPBAb5tmmmTrym0Oo9Cw9snbcoy3kOXHveVplkEcqK9E-Qu50HDQ9P2rDFeFw"/>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-on-surface font-extrabold tracking-tight">Sambathkumar S</span>
+</div>
+<!-- Desktop Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-primary dark:text-primary font-bold bg-surface-variant/40 transition-all duration-200 ease-out active:scale-95" href="#home">Home</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#apps">Apps</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#morningpail">MorningPail</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#stack">Stack</a>
+<a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 ease-out active:scale-95" href="#contact">Contact</a>
+</nav>
+<!-- Trailing Status Chip & Theme Toggle -->
+<div class="flex items-center gap-2 sm:gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high/80 backdrop-blur-md shadow-sm">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md text-on-surface whitespace-nowrap">Available immediately</span>
+</div>
+<button aria-label="Toggle theme" class="p-2 rounded-full bg-surface-container-high/70 text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-all duration-200 ease-out active:scale-95" id="theme-toggle" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="dark_mode">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 max-w-7xl mx-auto px-margin-mobile md:px-margin pt-6 pb-28 md:pb-16 space-y-space-xl" id="home">
+<!-- Hero Section -->
+<section class="relative rounded-xl bg-surface-container/60 backdrop-blur-xl p-6 md:p-10 shadow-2xl overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Left Content -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]" data-icon="rocket_launch">rocket_launch</span>
+<span>Floating Product Universe</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
+            Full Stack Developer | I build mobile apps, web dashboards and backends - and ship them to the stores.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            React Native · React.js · Node.js · PostgreSQL/MongoDB · AI-assisted development
+          </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-3 pt-2">
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg shadow-lg hover:opacity-95 transition-all duration-200 ease-out active:scale-95" href="#apps">
+<span class="material-symbols-outlined text-[20px]" data-icon="apps">apps</span>
+<span>View Live Apps</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-surface-container-high/70 backdrop-blur-md text-on-surface font-label-lg text-label-lg ring-1 ring-outline-variant/40 hover:bg-surface-variant/60 transition-all duration-200 ease-out active:scale-95" href="#resume">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+<span>Download Resume</span>
+</a>
+<a class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-tertiary text-on-tertiary font-label-lg text-label-lg shadow-lg hover:bg-tertiary-fixed-dim transition-all duration-200 ease-out active:scale-95" href="https://wa.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span>
+<span>WhatsApp Me</span>
+</a>
+</div>
+<!-- Stat Chips Row -->
+<div class="flex flex-wrap items-center gap-2.5 pt-3">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-high/80 text-secondary font-label-md text-label-md ring-1 ring-outline-variant/30">2.5 yrs</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-high/80 text-on-surface font-label-md text-label-md ring-1 ring-outline-variant/30">4+ live store apps</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-high/80 text-primary font-label-md text-label-md ring-1 ring-outline-variant/30">Android + iOS</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-high/80 text-on-surface-variant font-label-md text-label-md ring-1 ring-outline-variant/30">Full Stack (RN + React + Node)</span>
+</div>
+</div>
+<!-- Right 3D Scene -->
+<div class="lg:col-span-5 flex items-center justify-center relative">
+<div class="w-full rounded-xl bg-surface-container-lowest/40 backdrop-blur-sm p-2 ring-1 ring-outline-variant/20 shadow-inner">
+<!-- STITCH_THREEJS_START:ANIMATION_5 class="w-full h-[280px] bg-transparent" -->
+<div class="w-full h-[280px] bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_5" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_5');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(0, 0.4, 6.2);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+scene.add(ambientLight);
+
+const violetLight = new THREE.PointLight(0x7c5cff, 3.5, 15);
+violetLight.position.set(-3, 2.5, 3);
+scene.add(violetLight);
+
+const cyanLight = new THREE.PointLight(0x22d3ee, 3.5, 15);
+cyanLight.position.set(3, -1.5, 3);
+scene.add(cyanLight);
+
+// 1. 3D Phone Mockup (Foreground)
+const phoneGroup = new THREE.Group();
+const phoneBodyGeo = new THREE.BoxGeometry(1.35, 2.7, 0.14);
+const phoneBodyMat = new THREE.MeshPhongMaterial({
+  color: 0x111827,
+  specular: 0x7c5cff,
+  shininess: 90
+});
+const phoneBody = new THREE.Mesh(phoneBodyGeo, phoneBodyMat);
+phoneGroup.add(phoneBody);
+
+const phoneScreenGeo = new THREE.PlaneGeometry(1.22, 2.52);
+const phoneScreenMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+const phoneScreen = new THREE.Mesh(phoneScreenGeo, phoneScreenMat);
+phoneScreen.position.z = 0.075;
+phoneGroup.add(phoneScreen);
+
+// Glowing UI bars inside phone screen
+const barGeo = new THREE.PlaneGeometry(0.95, 0.22);
+const barMat1 = new THREE.MeshBasicMaterial({ color: 0x7c5cff });
+const bar1 = new THREE.Mesh(barGeo, barMat1);
+bar1.position.set(0, 0.75, 0.08);
+phoneGroup.add(bar1);
+
+const barMat2 = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+const bar2 = new THREE.Mesh(barGeo, barMat2);
+bar2.position.set(0, 0.35, 0.08);
+phoneGroup.add(bar2);
+
+const cardGeo = new THREE.PlaneGeometry(0.95, 0.85);
+const cardMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+const card = new THREE.Mesh(cardGeo, cardMat);
+card.position.set(0, -0.35, 0.08);
+phoneGroup.add(card);
+
+phoneGroup.position.set(-0.35, 0.1, 0.8);
+phoneGroup.rotation.y = 0.25;
+scene.add(phoneGroup);
+
+// 2. 3D Laptop Mockup (Background)
+const laptopGroup = new THREE.Group();
+const screenGeo = new THREE.BoxGeometry(2.6, 1.65, 0.08);
+const screenMat = new THREE.MeshPhongMaterial({
+  color: 0x0f172a,
+  specular: 0x22d3ee,
+  shininess: 80
+});
+const laptopScreen = new THREE.Mesh(screenGeo, screenMat);
+laptopGroup.add(laptopScreen);
+
+const displayGeo = new THREE.PlaneGeometry(2.42, 1.48);
+const displayMat = new THREE.MeshBasicMaterial({ color: 0x162032 });
+const display = new THREE.Mesh(displayGeo, displayMat);
+display.position.z = 0.045;
+laptopGroup.add(display);
+
+const baseGeo = new THREE.BoxGeometry(2.6, 0.08, 1.5);
+const baseMesh = new THREE.Mesh(baseGeo, screenMat);
+baseMesh.position.set(0, -0.82, 0.7);
+baseMesh.rotation.x = 0.12;
+laptopGroup.add(baseMesh);
+
+laptopGroup.position.set(0.85, -0.15, -0.8);
+laptopGroup.rotation.y = -0.35;
+scene.add(laptopGroup);
+
+// 3. Orbiting Tech Orbs
+const orbs = [];
+const orbColors = [0x22d3ee, 0x7c5cff, 0x38bdf8, 0x34d399, 0xfbbf24];
+const orbGeo = new THREE.SphereGeometry(0.16, 24, 24);
+
+for (let i = 0; i < 5; i++) {
+  const orbMat = new THREE.MeshPhongMaterial({
+    color: orbColors[i],
+    emissive: orbColors[i],
+    emissiveIntensity: 0.35,
+    shininess: 100
+  });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  const angle = (i / 5) * Math.PI * 2;
+  orb.userData = { angle, radius: 2.35, speed: 0.45 + i * 0.05, yOffset: (i % 2 === 0 ? 0.5 : -0.4) };
+  scene.add(orb);
+  orbs.push(orb);
+}
+
+// Resize handler
+const onResize = () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+};
+window.addEventListener('resize', onResize);
+
+// Animation loop
+let clock = new THREE.Clock();
+let animId;
+const animate = () => {
+  animId = requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  phoneGroup.rotation.y = 0.25 + Math.sin(t * 0.8) * 0.18;
+  phoneGroup.position.y = 0.1 + Math.sin(t * 1.2) * 0.08;
+
+  laptopGroup.rotation.y = -0.35 + Math.cos(t * 0.6) * 0.1;
+  laptopGroup.position.y = -0.15 + Math.cos(t * 1.0) * 0.06;
+
+  orbs.forEach((orb) => {
+    const d = orb.userData;
+    const a = d.angle + t * d.speed;
+    orb.position.x = Math.cos(a) * d.radius;
+    orb.position.z = Math.sin(a) * (d.radius * 0.65);
+    orb.position.y = d.yOffset + Math.sin(t * 1.5 + d.angle) * 0.25;
+  });
+
+  renderer.render(scene, camera);
+};
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_5 -->
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Showcase Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6" id="apps">
+<!-- Featured Store App Card -->
+<div class="md:col-span-7 rounded-xl bg-surface-container/70 backdrop-blur-md p-6 shadow-xl ring-1 ring-outline-variant/20 hover:ring-primary/40 transition-all duration-200 ease-out flex flex-col justify-between gap-6">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">LIVE ON PLAY STORE &amp; APP STORE</span>
+<span class="material-symbols-outlined text-primary" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">MorningPail</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            End-to-end daily essentials &amp; subscription delivery platform built with React Native, Node.js, and real-time order tracking.
+          </p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-variant/60 text-on-surface-variant font-label-sm text-label-sm">React Native</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant/60 text-on-surface-variant font-label-sm text-label-sm">Node.js</span>
+<span class="px-3 py-1 rounded-full bg-surface-variant/60 text-on-surface-variant font-label-sm text-label-sm">PostgreSQL</span>
+</div>
+</div>
+<!-- Architecture & Velocity Card -->
+<div class="md:col-span-5 rounded-xl bg-surface-container/70 backdrop-blur-md p-6 shadow-xl ring-1 ring-outline-variant/20 hover:ring-secondary/40 transition-all duration-200 ease-out flex flex-col justify-between gap-6" id="stack">
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">CORE ARCHITECTURE</span>
+<span class="material-symbols-outlined text-secondary" data-icon="layers">layers</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Ship-Ready Stack</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Production-grade mobile &amp; web systems with CI/CD store pipelines, REST/GraphQL APIs, and AI-assisted workflows.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low/80">
+<div class="font-label-lg text-label-lg text-primary">Mobile</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">React Native, Expo</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low/80">
+<div class="font-label-lg text-label-lg text-secondary">Backend</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Node.js, Postgres</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Always-Visible Floating Quick-Contact Pill -->
+<div class="fixed bottom-20 md:bottom-6 right-4 z-40 flex items-center gap-1.5 p-1.5 rounded-full bg-surface-container-high/85 backdrop-blur-md shadow-2xl ring-1 ring-outline-variant/30">
+<a aria-label="Call" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-on-surface hover:bg-surface-variant/60 font-label-md text-label-md transition-all duration-200 ease-out active:scale-95" href="tel:+910000000000">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="call">call</span>
+<span class="hidden sm:inline">Call</span>
+</a>
+<a aria-label="WhatsApp" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-tertiary text-on-tertiary font-label-md text-label-md shadow-md hover:bg-tertiary-fixed-dim transition-all duration-200 ease-out active:scale-95" href="https://wa.me/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+<span class="hidden sm:inline">WhatsApp</span>
+</a>
+<a aria-label="Email" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-on-surface hover:bg-surface-variant/60 font-label-md text-label-md transition-all duration-200 ease-out active:scale-95" href="mailto:sambathkumar@example.com">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="mail">mail</span>
+<span class="hidden sm:inline">Email</span>
+</a>
+</div>
+<!-- Mobile Floating BottomNavBar -->
+<nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 rounded-t-xl bg-surface-container/75 dark:bg-surface-container/75 backdrop-blur-md shadow-2xl">
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#home">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-0.5">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#apps">
+<span class="material-symbols-outlined text-[20px]" data-icon="apps">apps</span>
+<span class="font-label-sm text-label-sm mt-0.5">Apps</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#morningpail">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">MorningPail</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#stack">
+<span class="material-symbols-outlined text-[20px]" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stack</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-surface-variant/50 hover:text-on-surface dark:hover:text-on-surface rounded-xl px-3 py-1.5 transition-all duration-200 ease-out active:scale-95" href="#contact">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+<span class="font-label-sm text-label-sm mt-0.5">Contact</span>
+</a>
+</nav>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+  </script>
+</body></html>

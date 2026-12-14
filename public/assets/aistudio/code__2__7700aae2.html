@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_5 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_5" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_5');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+camera.position.set(0, 0.4, 6.2);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+scene.add(ambientLight);
+
+const violetLight = new THREE.PointLight(0x7c5cff, 3.5, 15);
+violetLight.position.set(-3, 2.5, 3);
+scene.add(violetLight);
+
+const cyanLight = new THREE.PointLight(0x22d3ee, 3.5, 15);
+cyanLight.position.set(3, -1.5, 3);
+scene.add(cyanLight);
+
+// 1. 3D Phone Mockup (Foreground)
+const phoneGroup = new THREE.Group();
+const phoneBodyGeo = new THREE.BoxGeometry(1.35, 2.7, 0.14);
+const phoneBodyMat = new THREE.MeshPhongMaterial({
+  color: 0x111827,
+  specular: 0x7c5cff,
+  shininess: 90
+});
+const phoneBody = new THREE.Mesh(phoneBodyGeo, phoneBodyMat);
+phoneGroup.add(phoneBody);
+
+const phoneScreenGeo = new THREE.PlaneGeometry(1.22, 2.52);
+const phoneScreenMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+const phoneScreen = new THREE.Mesh(phoneScreenGeo, phoneScreenMat);
+phoneScreen.position.z = 0.075;
+phoneGroup.add(phoneScreen);
+
+// Glowing UI bars inside phone screen
+const barGeo = new THREE.PlaneGeometry(0.95, 0.22);
+const barMat1 = new THREE.MeshBasicMaterial({ color: 0x7c5cff });
+const bar1 = new THREE.Mesh(barGeo, barMat1);
+bar1.position.set(0, 0.75, 0.08);
+phoneGroup.add(bar1);
+
+const barMat2 = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+const bar2 = new THREE.Mesh(barGeo, barMat2);
+bar2.position.set(0, 0.35, 0.08);
+phoneGroup.add(bar2);
+
+const cardGeo = new THREE.PlaneGeometry(0.95, 0.85);
+const cardMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+const card = new THREE.Mesh(cardGeo, cardMat);
+card.position.set(0, -0.35, 0.08);
+phoneGroup.add(card);
+
+phoneGroup.position.set(-0.35, 0.1, 0.8);
+phoneGroup.rotation.y = 0.25;
+scene.add(phoneGroup);
+
+// 2. 3D Laptop Mockup (Background)
+const laptopGroup = new THREE.Group();
+const screenGeo = new THREE.BoxGeometry(2.6, 1.65, 0.08);
+const screenMat = new THREE.MeshPhongMaterial({
+  color: 0x0f172a,
+  specular: 0x22d3ee,
+  shininess: 80
+});
+const laptopScreen = new THREE.Mesh(screenGeo, screenMat);
+laptopGroup.add(laptopScreen);
+
+const displayGeo = new THREE.PlaneGeometry(2.42, 1.48);
+const displayMat = new THREE.MeshBasicMaterial({ color: 0x162032 });
+const display = new THREE.Mesh(displayGeo, displayMat);
+display.position.z = 0.045;
+laptopGroup.add(display);
+
+const baseGeo = new THREE.BoxGeometry(2.6, 0.08, 1.5);
+const baseMesh = new THREE.Mesh(baseGeo, screenMat);
+baseMesh.position.set(0, -0.82, 0.7);
+baseMesh.rotation.x = 0.12;
+laptopGroup.add(baseMesh);
+
+laptopGroup.position.set(0.85, -0.15, -0.8);
+laptopGroup.rotation.y = -0.35;
+scene.add(laptopGroup);
+
+// 3. Orbiting Tech Orbs
+const orbs = [];
+const orbColors = [0x22d3ee, 0x7c5cff, 0x38bdf8, 0x34d399, 0xfbbf24];
+const orbGeo = new THREE.SphereGeometry(0.16, 24, 24);
+
+for (let i = 0; i < 5; i++) {
+  const orbMat = new THREE.MeshPhongMaterial({
+    color: orbColors[i],
+    emissive: orbColors[i],
+    emissiveIntensity: 0.35,
+    shininess: 100
+  });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  const angle = (i / 5) * Math.PI * 2;
+  orb.userData = { angle, radius: 2.35, speed: 0.45 + i * 0.05, yOffset: (i % 2 === 0 ? 0.5 : -0.4) };
+  scene.add(orb);
+  orbs.push(orb);
+}
+
+// Resize handler
+const onResize = () => {
+  const w = container.clientWidth || window.innerWidth;
+  const h = container.clientHeight || window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+};
+window.addEventListener('resize', onResize);
+
+// Animation loop
+let clock = new THREE.Clock();
+let animId;
+const animate = () => {
+  animId = requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  phoneGroup.rotation.y = 0.25 + Math.sin(t * 0.8) * 0.18;
+  phoneGroup.position.y = 0.1 + Math.sin(t * 1.2) * 0.08;
+
+  laptopGroup.rotation.y = -0.35 + Math.cos(t * 0.6) * 0.1;
+  laptopGroup.position.y = -0.15 + Math.cos(t * 1.0) * 0.06;
+
+  orbs.forEach((orb) => {
+    const d = orb.userData;
+    const a = d.angle + t * d.speed;
+    orb.position.x = Math.cos(a) * d.radius;
+    orb.position.z = Math.sin(a) * (d.radius * 0.65);
+    orb.position.y = d.yOffset + Math.sin(t * 1.5 + d.angle) * 0.25;
+  });
+
+  renderer.render(scene, camera);
+};
+animate();
+
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_5 -->
+</body>
+</html>
